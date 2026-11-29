@@ -94,8 +94,11 @@ async function seed() {
 
     console.log('Admin kullanıcısı kontrol ediliyor...');
     const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash('REDACTED', salt);
-    db.prepare('INSERT OR IGNORE INTO users (username, password) VALUES (?, ?)').run('REDACTED', hashedPassword);
+    const adminUser = process.env.ADMIN_USER;
+    const adminPass = process.env.ADMIN_PASS;
+    if (!adminUser || !adminPass) { console.error('HATA: ADMIN_USER ve ADMIN_PASS tanimli olmali.'); process.exit(1); }
+    const hashedPassword = await bcrypt.hash(adminPass, salt);
+    db.prepare('INSERT OR IGNORE INTO users (username, password) VALUES (?, ?)').run(adminUser, hashedPassword);
     
     console.log('Varsayılan ayarlar yükleniyor...');
     const defaultSettings = [
