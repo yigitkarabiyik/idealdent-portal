@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.env*
+!*.example
+*.sqlite*
+data/*
+!data/.gitkeep
+backend/data/*
+!backend/data/.gitkeep
+uploads/*
+!uploads/.gitkeep
